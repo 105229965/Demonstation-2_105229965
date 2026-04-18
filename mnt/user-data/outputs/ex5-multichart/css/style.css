@@ -1,0 +1,91 @@
+/* base.css — Exercise 5 Multi-chart page */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f0ece4;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #1e1810;
+}
+
+header {
+  background: #1e1810;
+  color: #f0ece4;
+  padding: 1.5rem 2.5rem;
+  margin-bottom: 0;
+}
+
+header h1 {
+  font-size: 1.9rem;
+  font-weight: normal;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.2rem;
+}
+
+header p {
+  font-size: 0.88rem;
+  color: #9a8a72;
+  font-style: italic;
+}
+
+main {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 2rem 3rem;
+}
+
+.chart-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.chart-card {
+  background: white;
+  border: 1px solid #ddd5c0;
+  border-radius: 8px;
+  padding: 1.6rem;
+  box-shadow: 0 2px 8px rgba(30,24,16,0.05);
+}
+
+.chart-card h2 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1e1810;
+  margin-bottom: 0.2rem;
+}
+
+.chart-card .chart-desc {
+  font-size: 0.8rem;
+  color: #7a6a52;
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+/* Responsive SVG container */
+.responsive-svg-container {
+  margin-right: auto;
+  margin-left: auto;
+  width: 100%;
+  max-width: 1200px;
+}
+
+footer {
+  text-align: center;
+  margin-top: 2rem;
+  color: #9a8a72;
+  font-size: 0.82rem;
+  font-style: italic;
+}
+
+@media (max-width: 720px) {
+  .chart-row { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TV Energy Consumption — Exercises 4.3–4.6</title>
+  
+  <link rel="stylesheet" href="css/style.css">
+  
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+
+  <style>
+    /* Styles the tooltip container */
+    #tooltip {
+      /* Allows the tooltip to be moved anywhere on the page via JS coordinates */
+      position: absolute;
+      /* Sets the background to a dark brown to match the theme */
+      background: #2a1f0e;
+      /* Sets text color to off-white */
+      color: #f5f0e8;
+      /* Rounds the corners of the tooltip box */
+      border-radius: 6px;
+      /* Adds space inside the box around the text */
+      padding: 0.4rem 0.8rem;
+      /* Sets a small, readable font size */
+      font-size: 0.82rem;
+      /* Prevents the tooltip from blocking mouse events on the elements underneath it */
+      pointer-events: none;
+      /* Initially hides the tooltip */
+      opacity: 0;
+      /* Animates the fade-in/out effect over 0.15 seconds */
+      transition: opacity 0.15s;
+      /* Ensures the tooltip sits on top of all other elements */
+      z-index: 100;
+      /* Adds a subtle shadow to make the tooltip 'pop' from the background */
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    /* Styles the <strong> tag inside the tooltip to a gold/accent color */
+    #tooltip strong { color: #c8a96e; }
+  </style>
+</head>
+<body>
+
+<div id="tooltip"></div>
+
+<h1>📺 TV Energy Consumption Dashboard</h1>
+<p class="page-subtitle">Exercises 4.3–4.6 · D3 data binding · Scales · Axes · Labels</p>
+
+<nav>
+  <a href="#bar-chart">Bar Chart</a>
+  <a href="#console-section">Console Output</a>
+  <a href="#data-table-section">Data Table</a>
+</nav>
+
+<div class="section-card" id="bar-chart">
+  <h2>Exercise 4.3–4.6 — Horizontal Bar Chart: TV Models by Brand</h2>
+  <p>
+    Data loaded from <code>tvBrandCount.csv</code> using <code>d3.csv()</code>.
+    Bars drawn by binding data to SVG <code>rect</code> elements via D3's data-join.
+    Width controlled by <code>d3.scaleLinear()</code> (count → pixels).
+    Bar positions controlled by <code>d3.scaleBand()</code> (brand name → y position).
+    Labels grouped with bars using <code>&lt;g&gt;</code> and <code>transform/translate</code>.
+  </p>
+
+  <div class="responsive-svg-container"></div>
+</div>
+
+<div class="section-card" id="console-section">
+  <h2>Exercise 4.5 — Data Written to Console (mirrored here)</h2>
+  <p>
+    On load, the dataset is passed through <code>console.log()</code>,
+    <code>console.table()</code>, <code>d3.max()</code>, <code>d3.min()</code>, and
+    <code>d3.extent()</code>. Open DevTools → Console to see the raw output.
+    The mirror below shows the same values.
+  </p>
+  <pre class="console-box" id="console-mirror">Loading data...</pre>
+</div>
+
+<div class="section-card" id="data-table-section">
+  <h2>Exercise 4.6 — Data Table (D3 selection from CSV)</h2>
+  <p>
+    The same dataset is rendered as an HTML table using D3's
+    <code>.selectAll("tr").data(data).join("tr")</code> pattern —
+    the same data-join technique used for the SVG bars.
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Brand</th>
+        <th>TV Model Count</th>
+      </tr>
+    </thead>
+    <tbody id="table-body"></tbody>
+  </table>
+</div>
+
+<footer>Exercise 4.3–4.6 · COS30045 Data Visualisation · D3.js v7</footer>
+
+<script src="js/main.js"></script>
+
+</body>
+</html>

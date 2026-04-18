@@ -1,0 +1,183 @@
+/* base.css — Exercise 6: General page layout and responsive grid styles */
+/* The asterisk selector targets every single element on the HTML page */
+* {
+  /* Resets the default browser margin to zero for consistent spacing */
+  margin: 0;
+  /* Resets the default browser padding to zero to prevent unexpected gaps */
+  padding: 0;
+  /* Ensures padding and borders are included in the element's total width/height */
+  box-sizing: border-box;
+}
+/* Styles the main body of the document */
+body {
+  /* Sets a very dark brown/charcoal background color for the dashboard */
+  background: #1a1612;
+  /* Sets the default text color to a warm off-white for high readability */
+  color: #e8e0d4;
+  /* Uses a classic serif font stack to give the dashboard a sophisticated look */
+  font-family: Georgia, 'Times New Roman', serif;
+  /* Ensures the body takes up at least the full height of the browser window */
+  min-height: 100vh;
+}
+/* Styles the top header section of the page */
+header {
+  /* Sets a solid blackish background for the header bar */
+  background: #0e0c09;
+  /* Adds a distinct burnt-orange line at the bottom to separate header from content */
+  border-bottom: 2px solid #c8603a;
+  /* Adds vertical (1.4rem) and horizontal (2.5rem) spacing inside the header */
+  padding: 1.4rem 2.5rem;
+}
+/* Styles the main title inside the header */
+header h1 {
+  /* Increases the size of the dashboard title */
+  font-size: 1.7rem;
+  /* Removes default bolding for a cleaner, modern professional look */
+  font-weight: normal;
+  /* Sets the title color to a bright off-white */
+  color: #f0ece4;
+  /* Adds a tiny gap below the title before the subtitle starts */
+  margin-bottom: 0.2rem;
+}
+/* Styles the subtitle or description text in the header */
+header p {
+  /* Sets a small font size for secondary information */
+  font-size: 0.82rem;
+  /* Uses a muted brown color so it doesn't distract from the main title */
+  color: #7a6a52;
+  /* Makes the description text italicized */
+  font-style: italic;
+}
+/* Styles the main content area using a CSS Grid layout */
+main {
+  /* Prevents the dashboard from becoming too wide on ultra-wide monitors */
+  max-width: 1140px;
+  /* Centers the main container horizontally on the screen */
+  margin: 0 auto;
+  /* Adds top (2rem), side (2rem), and bottom (4rem) padding around the charts */
+  padding: 2rem 2rem 4rem;
+  /* Activates CSS Grid to manage the layout of the chart panels */
+  display: grid;
+  /* Creates two equal-width columns side-by-side */
+  grid-template-columns: 1fr 1fr;
+  /* Adds a 1.5rem gap between the columns and the rows */
+  gap: 1.5rem;
+}
+/* A helper class to make an element span across all grid columns */
+.full-width { 
+  /* Tells the element to start at column line 1 and end at the very last line */
+  grid-column: 1 / -1; 
+}
+/* Styles the individual "cards" that hold each D3 visualization */
+.chart-panel {
+  /* Sets a slightly lighter dark background to make the cards visible against the body */
+  background: #221e18;
+  /* Adds a subtle border to define the edges of the chart area */
+  border: 1px solid #3a3028;
+  /* Rounds the corners of the card for a modern feel */
+  border-radius: 10px;
+  /* Adds spacing inside the card so the chart doesn't touch the edges */
+  padding: 1.5rem;
+}
+/* Styles the titles found inside each chart panel */
+.chart-panel h2 {
+  /* Sets the font size to 1rem (base size) */
+  font-size: 1rem;
+  /* Sets a semi-bold weight to emphasize the chart name */
+  font-weight: 600;
+  /* Uses a light tan/gold color for the panel headings */
+  color: #e8d5a8;
+  /* Adds a small space beneath the heading */
+  margin-bottom: 0.2rem;
+}
+/* Styles the descriptive italic text beneath the chart titles */
+.chart-panel .chart-desc {
+  /* Sets a very small font size for technical notes/instructions */
+  font-size: 0.78rem;
+  /* Uses a muted brown/grey color */
+  color: #7a6a52;
+  /* Italicizes the chart description */
+  font-style: italic;
+  /* Adds a 1rem gap before the actual SVG visualization begins */
+  margin-bottom: 1rem;
+}
+/* CSS for the container that allows D3 SVGs to resize with the window */
+.responsive-svg-container {
+  /* Allows the container to fill the full width of its parent card */
+  width: 100%;
+  /* Limits the SVG from growing larger than 1200px wide */
+  max-width: 1200px;
+  /* Centers the SVG within the chart panel if it is smaller than the panel */
+  margin: 0 auto;
+}
+/* Styles the container for the Exercise 6.2 filter buttons */
+#filters_screen {
+  /* Uses flexbox to align buttons in a row */
+  display: flex;
+  /* Allows buttons to wrap to a new line if the screen is narrow */
+  flex-wrap: wrap;
+  /* Adds a small 0.5rem gap between each individual button */
+  gap: 0.5rem;
+  /* Adds space between the buttons and the chart below them */
+  margin-bottom: 1rem;
+}
+/* Styles the individual interactive filter buttons */
+.filter-btn {
+  /* Sets a dark brown background for the buttons */
+  background: #2e2820;
+  /* Adds a thin border to the button */
+  border: 1px solid #4a3a28;
+  /* Sets the text color to a muted gold */
+  color: #b8a882;
+  /* Adds vertical (0.4rem) and horizontal (1rem) padding inside the button */
+  padding: 0.4rem 1rem;
+  /* Gives the buttons a "pill" shape with rounded ends */
+  border-radius: 20px;
+  /* Sets a small font size for the button labels */
+  font-size: 0.82rem;
+  /* Changes the mouse cursor to a pointer (hand) to indicate it's clickable */
+  cursor: pointer;
+  /* Ensures the buttons use the same Georgia font as the rest of the page */
+  font-family: Georgia, serif;
+  /* Animates all changes (color, border) over 0.2 seconds for smoothness */
+  transition: all 0.2s;
+}
+/* Styles the button when the user hovers over it with their mouse */
+.filter-btn:hover {
+  /* Changes the border color to orange to provide visual feedback */
+  border-color: #c8603a;
+  /* Brightens the text color on hover */
+  color: #e8d5a8;
+}
+/* Styles the button that is currently selected (Exercise 6.2 state) */
+.filter-btn.active {
+  /* Changes the background to the theme's orange color to show it is active */
+  background: #c8603a;
+  /* Changes the border to match the orange background */
+  border-color: #c8603a;
+  /* Sets the text to pure white for maximum contrast on the orange background */
+  color: white;
+}
+/* Styles the footer at the bottom of the page */
+footer {
+  /* Centers the footer text horizontally */
+  text-align: center;
+  /* Adds vertical spacing inside the footer */
+  padding: 1.5rem;
+  /* Uses a very muted brown for the footer text */
+  color: #4a3a28;
+  /* Sets the footer text to a small size */
+  font-size: 0.8rem;
+  /* Adds a faint line above the footer to separate it from the main content */
+  border-top: 1px solid #2e2820;
+  /* Ensures the footer spans the full width of the grid layout */
+  grid-column: 1 / -1;
+}
+/* Media Query: Handles layout changes for tablets and mobile phones */
+@media (max-width: 760px) {
+  /* Targets the main content area when the screen is narrower than 760px */
+  main { 
+    /* Changes the two-column layout into a single column (stacks charts vertically) */
+    grid-template-columns: 1fr; 
+  }
+}

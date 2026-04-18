@@ -1,0 +1,256 @@
+/* base styles: Global reset and layout defaults */
+* {
+  /* Resets the default browser margin to zero for consistent spacing */
+  margin: 0;
+  /* Resets the default browser padding to zero to prevent unexpected gaps */
+  padding: 0;
+  /* Ensures padding and borders are included in the element's total width/height */
+  box-sizing: border-box;
+}
+
+/* Styles for the main page body */
+body {
+  /* Sets a warm, off-white background color */
+  background-color: #f5f0e8;
+  /* Uses Segoe UI (system) or Georgia (serif) for a clean, professional look */
+  font-family: 'Segoe UI', Georgia, serif;
+  /* Sets the default text color to a dark charcoal brown */
+  color: #2a1f0e;
+  /* Adds 2rem of internal spacing around the entire page content */
+  padding: 2rem;
+}
+
+/* Main title styling */
+h1 {
+  /* Sets a prominent heading size */
+  font-size: 1.8rem;
+  /* Adds a small gap beneath the heading */
+  margin-bottom: 0.4rem;
+  /* Ensures the title matches the dark brown theme color */
+  color: #2a1f0e;
+}
+
+/* Page subtitle/description styling */
+.page-subtitle {
+  /* Uses a muted brown color for secondary information */
+  color: #6b5a42;
+  /* Sets a smaller, readable font size */
+  font-size: 0.95rem;
+  /* Adds space between the subtitle and the content below */
+  margin-bottom: 2rem;
+  /* Makes the description italicized */
+  font-style: italic;
+}
+
+/* Navigation bar layout */
+nav {
+  /* Adds a gap beneath the navigation links */
+  margin-bottom: 2rem;
+}
+
+/* Navigation link styling */
+nav a {
+  /* Sets link color to a muted brown */
+  color: #6b5a42;
+  /* Removes the default underline from links */
+  text-decoration: none;
+  /* Adds space between the individual links */
+  margin-right: 1.5rem;
+  /* Sets a slightly smaller font size for the menu */
+  font-size: 0.9rem;
+  /* Sets up a transparent bottom border for the hover animation */
+  border-bottom: 1px solid transparent;
+  /* Smoothly transitions the border color over 0.2 seconds */
+  transition: border-color 0.2s;
+}
+
+/* Navigation hover state */
+nav a:hover {
+  /* Darkens the text color when the user hovers over a link */
+  color: #2a1f0e;
+  /* Reveals a gold bottom border on hover */
+  border-bottom-color: #c8a96e;
+}
+
+/* Styles for the white "cards" holding chart sections */
+.section-card {
+  /* Sets a clean white background for the content area */
+  background: white;
+  /* Adds a thin, neutral border around the card */
+  border: 1px solid #ddd5c0;
+  /* Rounds the corners for a modern feel */
+  border-radius: 8px;
+  /* Adds 2rem of space inside the card around the content */
+  padding: 2rem;
+  /* Adds 2rem of space between stacked cards */
+  margin-bottom: 2rem;
+  /* Limits the card width to ensure readability on large screens */
+  max-width: 960px;
+}
+
+/* Sub-headings inside section cards */
+.section-card h2 {
+  /* Sets a moderately sized heading font */
+  font-size: 1.2rem;
+  /* Adds a tiny gap below the text */
+  margin-bottom: 0.3rem;
+  /* Uses a dark brown for the heading color */
+  color: #3d2b10;
+  /* Adds a gold underline to emphasize the section title */
+  border-bottom: 2px solid #c8a96e;
+  /* Adds padding between the text and the underline */
+  padding-bottom: 0.4rem;
+  /* Adds a 1rem gap before the paragraph text starts */
+  margin-bottom: 1rem;
+}
+
+/* Paragraph styling inside cards */
+.section-card p {
+  /* Sets a standard readable font size */
+  font-size: 0.95rem;
+  /* Adds 1.6x vertical line spacing for better readability */
+  line-height: 1.6;
+  /* Uses a lighter brown for general body text */
+  color: #4a3820;
+  /* Adds a small gap between multiple paragraphs */
+  margin-bottom: 0.6rem;
+}
+
+/* Responsive SVG container — scales with window */
+.responsive-svg-container {
+  /* Centers the container horizontally */
+  margin-right: auto;
+  /* Centers the container horizontally */
+  margin-left: auto;
+  /* Allows the container to fill the width of its parent card */
+  width: 100%;
+  /* Prevents the SVG from becoming overly large on big screens */
+  max-width: 860px;
+}
+
+/* Bar chart bar styles (SVG elements) */
+.bar {
+  /* Sets the default fill color of D3 bars to a terracotta orange */
+  fill: #c8603a;
+  /* Smoothly animates color changes over 0.2 seconds */
+  transition: fill 0.2s;
+  /* Changes the cursor to a pointer (hand) to indicate interactivity */
+  cursor: pointer;
+}
+
+/* Hover state for D3 bars */
+.bar:hover {
+  /* Lightens the orange fill when the user hovers over a bar */
+  fill: #e8824a;
+}
+
+/* Axis text (Labels and Tick values) */
+.axis text {
+  /* Sets a small font size for labels to avoid crowding the chart */
+  font-size: 0.75rem;
+  /* Sets a muted brown color for the axis text */
+  fill: #6b5a42;
+  /* Forces the axis to use Segoe UI (sans-serif) for clarity */
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Axis lines and tick marks */
+.axis path,
+.axis line {
+  /* Sets the stroke (line) color to a neutral beige/grey */
+  stroke: #ddd5c0;
+}
+
+/* Special styling for manual axis labels */
+.axis-label {
+  /* Sets a font size specifically for the axis descriptions */
+  font-size: 0.78rem;
+  /* Sets the muted brown fill color */
+  fill: #6b5a42;
+}
+
+/* Console output box (Exercise 4.5 Mirror) */
+.console-box {
+  /* Sets a dark "VS Code" style background */
+  background: #1e1e1e;
+  /* Sets a light blue default text color for the mirror output */
+  color: #9cdcfe;
+  /* Uses a fixed-width font for proper code alignment */
+  font-family: 'Courier New', monospace;
+  /* Sets a very small font size typical of debug consoles */
+  font-size: 0.76rem;
+  /* Adds vertical (1rem) and horizontal (1.2rem) padding inside the box */
+  padding: 1rem 1.2rem;
+  /* Rounds the corners of the console box */
+  border-radius: 6px;
+  /* Limits the height of the console mirror on the page */
+  max-height: 220px;
+  /* Enables a scrollbar if the data output is long */
+  overflow-y: auto;
+  /* Adds a gap between the paragraph and the console box */
+  margin-top: 0.8rem;
+  /* Adds spacious line height for reading code logs */
+  line-height: 1.7;
+}
+
+/* Syntax highlighting for the mirrored console */
+.console-box .dim { color: #6a9955; } /* Green for comments/dimmed info */
+.console-box .num { color: #b5cea8; } /* Light green for numeric values */
+.console-box .str { color: #ce9178; } /* Terracotta for string data */
+
+/* Data table styling (Exercise 4.6) */
+table {
+  /* Makes the table fill the full width of the card */
+  width: 100%;
+  /* Removes double borders between table cells */
+  border-collapse: collapse;
+  /* Sets a readable table font size */
+  font-size: 0.88rem;
+  /* Adds space above the table */
+  margin-top: 0.8rem;
+}
+
+/* Table header cells */
+th {
+  /* Sets a dark brown background for headers */
+  background: #2a1f0e;
+  /* Sets header text to a very light off-white */
+  color: #f5f0e8;
+  /* Adds padding inside header cells */
+  padding: 0.5rem 1rem;
+  /* Aligns header text to the left */
+  text-align: left;
+  /* Makes header text slightly bold */
+  font-weight: 600;
+  /* Sets a slightly smaller font size for headers */
+  font-size: 0.8rem;
+}
+
+/* Table data cells */
+td {
+  /* Adds vertical (0.45rem) and horizontal (1rem) padding in cells */
+  padding: 0.45rem 1rem;
+  /* Adds a subtle horizontal line between table rows */
+  border-bottom: 1px solid #ddd5c0;
+  /* Sets the table cell text color to dark brown */
+  color: #3d2b10;
+}
+
+/* Zebra striping for table rows */
+tr:nth-child(even) td { background: #faf6ef; } /* Sets a faint beige background for even rows */
+/* Row hover highlight */
+tr:hover td { background: #f0e8d8; } /* Darkens the row when the mouse is over it */
+
+/* Page footer */
+footer {
+  /* Centers the footer text */
+  text-align: center;
+  /* Adds space above the footer */
+  margin-top: 3rem;
+  /* Sets a muted, faded color for the footer text */
+  color: #9a8a72;
+  /* Sets a small font size */
+  font-size: 0.82rem;
+  /* Makes the footer text italicized */
+  font-style: italic;
+}

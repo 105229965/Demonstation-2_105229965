@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 6 — Interactive TV Energy Dashboard</title>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/visualisation.css">
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>📺 TV Energy Consumption Explorer</h1>
+  <p>Exercise 6 — Interactivity · Histogram filter · Scatter plot tooltip · D3.js v7</p>
+</header>
+
+<main>
+
+  <div class="chart-panel full-width">
+    <h2>Energy Consumption Distribution</h2>
+    <p class="chart-desc">
+      Exercise 6.1 — Histogram using <code>d3.bin()</code> ·
+      Exercise 6.2 — Filter by screen type using toggle buttons
+    </p>
+
+    <div id="filters_screen"></div>
+
+    <div id="histogram" class="responsive-svg-container"></div>
+  </div>
+
+  <div class="chart-panel full-width">
+    <h2>Energy vs Star Rating — by Screen Type</h2>
+    <p class="chart-desc">
+      Exercise 6.3 — Scatter plot colour-coded by screen type ·
+      Exercise 6.4 — Tooltip shows screen size on hover
+    </p>
+
+    <div id="scatterplot" class="responsive-svg-container"></div>
+  </div>
+
+  <footer>Exercise 6 · COS30045 Data Visualisation · D3.js v7 · Jan 2026 TV Dataset</footer>
+
+</main>
+
+<script src="js/shared-constants.js"></script>
+
+<script src="js/interactions.js"></script>
+
+<script src="js/histogram.js"></script>
+
+<script src="js/scatterplot.js"></script>
+
+<script src="js/load-data.js"></script>
+
+</body>
+</html>

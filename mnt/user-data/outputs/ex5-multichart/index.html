@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 5 — Multi-Chart Page</title>
+  
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    /* Styles the axis labels: sets font size, color, and a classic serif font */
+    .axis text { font-size: 0.72rem; fill: #6b5a42; font-family: Georgia, serif; }
+    /* Sets the color of the actual axis lines and tick marks */
+    .axis path, .axis line { stroke: #ddd5c0; }
+    /* Changes the mouse cursor to a hand pointer when hovering over bars for interactivity */
+    .bar { cursor: pointer; }
+    /* Adds a subtle visual feedback (slight fade) when a user hovers over a bar */
+    .bar:hover { opacity: 0.8; }
+  </style>
+  
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>📺 TV Energy &amp; Electricity Data</h1>
+  <p>Exercise 5 — Multi-chart page · Vertical bar · Scatter · Line · Donut</p>
+</header>
+
+<main>
+
+  <div class="chart-row">
+
+    <div class="chart-card">
+      <h2>Average Energy by Screen Type (55" TVs)</h2>
+      <p class="chart-desc">
+        Exercise 5.1 · Vertical bar chart · <code>d3.scaleBand()</code> on x-axis ·
+        <code>d3.scaleLinear()</code> on y-axis · margin convention with innerChart group
+      </p>
+      <div id="bar-chart" class="responsive-svg-container"></div>
+    </div>
+
+    <div class="chart-card">
+      <h2>TV Models by Size Category</h2>
+      <p class="chart-desc">
+        Exercise 5.3 · Donut chart · <code>d3.pie()</code> calculates angles ·
+        <code>d3.arc()</code> draws slices · <code>d3.scaleOrdinal()</code> for colour
+      </p>
+      <div id="donut-chart" class="responsive-svg-container"></div>
+    </div>
+
+  </div>
+
+  <div class="chart-row">
+
+    <div class="chart-card full-width">
+      <h2>Australian Electricity Spot Prices 1998–2024</h2>
+      <p class="chart-desc">
+        Exercise 5.2 · Scatter plot + line chart
